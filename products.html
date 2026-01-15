@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FreshBasket — Complete Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { 
+      --primary: #2ecc71; 
+      --bg: #121212; 
+      --card-bg: #1e1e1e; 
+      --text: #ffffff; 
+    }
+    
+    body { margin: 0; font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--text); scroll-behavior: smooth; }
+    
+    header {
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url("grocery.jpg");
+      background-size: cover; background-position: center; height: 30vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    }
+    header h1 { font-size: 3.5rem; color: var(--primary); margin: 0; text-shadow: 2px 2px 15px rgba(46, 204, 113, 0.4); }
+
+    nav { background: #000; padding: 15px; position: sticky; top: 0; z-index: 1001; text-align: center; border-bottom: 2px solid var(--primary); }
+    nav a { color: #fff; text-decoration: none; font-weight: bold; margin: 0 15px; transition: 0.3s; }
+    nav a:hover { color: var(--primary); }
+
+    .controls { text-align: center; padding: 25px; position: sticky; top: 55px; z-index: 1000; background: var(--bg); }
+    #productSearch { 
+        width: 50%; padding: 12px 20px; border-radius: 30px; border: 2px solid #333; 
+        background: #222; color: white; outline: none; transition: 0.3s;
+    }
+    #productSearch:focus { border-color: var(--primary); box-shadow: 0 0 10px rgba(46, 204, 113, 0.3); }
+    
+    .filter-buttons { margin-top: 15px; }
+    .filter-buttons button { 
+        background: #222; color: white; border: 1px solid #444; padding: 8px 18px; 
+        margin: 5px; cursor: pointer; border-radius: 25px; transition: 0.3s; 
+    }
+    .filter-buttons button:hover, .filter-buttons button.active { 
+        background: var(--primary); color: #000; border-color: var(--primary); font-weight: bold;
+    }
+
+    .main-container { display: flex; max-width: 1400px; margin: 0 auto; padding: 20px; }
+    .product-grid { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; }
+    
+    .product-card { 
+        background: var(--card-bg); padding: 15px; border-radius: 12px; text-align: center; 
+        border: 1px solid #333; transition: 0.3s; 
+    }
+    .product-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+    .product-card img { width: 90px; height: 90px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
+    .product-card h3 { font-size: 1rem; margin: 10px 0 5px; color: #eee; }
+    .price { color: var(--primary); font-weight: bold; font-size: 0.95em; margin-bottom: 12px; }
+    
+    .add-btn { 
+        background: var(--primary); border: none; width: 100%; padding: 8px; 
+        border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.2s;
+    }
+    .add-btn:hover { background: #fff; color: #111; }
+
+    #cartSidebar { 
+        width: 300px; margin-left: 25px; position: sticky; top: 160px; height: fit-content; 
+        background: #1a1a1a; border: 1px solid #333; border-top: 4px solid var(--primary);
+        border-radius: 12px; padding: 20px; 
+    }
+    .cart-item { display: flex; justify-content: space-between; border-bottom: 1px solid #333; padding: 8px 0; font-size: 0.85em; }
+    .total-area { margin-top: 15px; font-size: 1.2em; color: var(--primary); font-weight: bold; text-align: center; }
+
+    input, textarea { width: 100%; box-sizing: border-box; margin: 8px 0; padding: 10px; background: #111; color: white; border: 1px solid #444; border-radius: 5px; }
+
+    @media (max-width: 900px) {
+      .main-container { flex-direction: column; }
+      #cartSidebar { width: auto; margin: 20px 0; position: static; }
+      #productSearch { width: 85%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>FreshBasket</h1>
+  <p>Freshness Guaranteed. Quality Delivered.</p>
+</header>
+
+ <nav>
+    <a href="home.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+<div class="controls">
+  <input type="text" id="productSearch" onkeyup="filterItems()" placeholder="Search from 50 products...">
+  <div class="filter-buttons">
+    <button class="active" onclick="filterCategory('all', this)">All</button>
+    <button onclick="filterCategory('fruit', this)">Fruits</button>
+    <button onclick="filterCategory('veg', this)">Vegetables</button>
+    <button onclick="filterCategory('sweet', this)">Sweets</button>
+    <button onclick="filterCategory('dairy', this)">Dairy & Bakery</button>
+    <button onclick="filterCategory('pantry', this)">Pantry</button>
+  </div>
+</div>
+
+<div class="main-container">
+  <div class="product-grid" id="mainGrid">
+    
+    <div class="product-card" data-cat="fruit"><img src="apple.jpg"><h3>Apple</h3><p class="price">₹120 / kg</p><button class="add-btn" onclick="addToCart('Apple', 120)">Add</button></div>
+    <div class="product-card" data-cat="fruit"><img src="banana.jpg"><h3>Banana</h3><p class="price">₹45 / doz</p><button class="add-btn" onclick="addToCart('Banana', 45)">Add</button></div>
+    <div class="product-card" data-cat="fruit"><img src="grapes.jpg"><h3>Grapes</h3><p class="price">₹95 / kg</p><button class="add-btn" onclick="addToCart('Grapes', 95)">Add</button></div>
+    <div class="product-card" data-cat="fruit"><img src="watermelon.jpg"><h3>Watermelon</h3><p class="price">₹30 / kg</p><button class="add-btn" onclick="addToCart('Watermelon', 30)">Add</button></div>
+    <div class="product-card" data-cat="fruit"><img src="orange.jpg"><h3>Orange</h3><p class="price">₹70 / kg</p><button class="add-btn" onclick="addToCart('Orange', 70)">Add</button></div>
+    <div class="product-card" data-cat="fruit"><img src="papaya.jpg"><h3>Papaya</h3><p class="price">₹35 / kg</p><button class="add-btn" onclick="addToCart('Papaya', 35)">Add</button></div>
+    <div class="product-card" data-cat="fruit"><img src="pomegranate.jpg"><h3>Pomegranate</h3><p class="price">₹120 / kg</p><button class="add-btn" onclick="addToCart('Pomegranate', 120)">Add</button></div>
+    <div class="product-card" data-cat="fruit"><img src="mango.jpg"><h3>Mango</h3><p class="price">₹160 / kg</p><button class="add-btn" onclick="addToCart('Mango', 160)">Add</button></div>
+    <div class="product-card" data-cat="fruit"><img src="pineapple.jpg"><h3>Pineapple</h3><p class="price">₹60 / pc</p><button class="add-btn" onclick="addToCart('Pineapple', 60)">Add</button></div>
+    <div class="product-card" data-cat="fruit"><img src="lemon.jpg"><h3>Lemon</h3><p class="price">₹15 / pc</p><button class="add-btn" onclick="addToCart('Lemon', 15)">Add</button></div>
+
+    <div class="product-card" data-cat="veg"><img src="tomato.jpg"><h3>Tomato</h3><p class="price">₹40 / kg</p><button class="add-btn" onclick="addToCart('Tomato', 40)">Add</button></div>
+    <div class="product-card" data-cat="veg"><img src="onion.jpg"><h3>Onion</h3><p class="price">₹35 / kg</p><button class="add-btn" onclick="addToCart('Onion', 35)">Add</button></div>
+    <div class="product-card" data-cat="veg"><img src="potato.jpg"><h3>Potato</h3><p class="price">₹30 / kg</p><button class="add-btn" onclick="addToCart('Potato', 30)">Add</button></div>
+    <div class="product-card" data-cat="veg"><img src="carrot.jpg"><h3>Carrot</h3><p class="price">₹50 / kg</p><button class="add-btn" onclick="addToCart('Carrot', 50)">Add</button></div>
+    <div class="product-card" data-cat="veg"><img src="cabbage.jpg"><h3>Cabbage</h3><p class="price">₹25 / kg</p><button class="add-btn" onclick="addToCart('Cabbage', 25)">Add</button></div>
+    <div class="product-card" data-cat="veg"><img src="cauliflower.jpg"><h3>Cauliflower</h3><p class="price">₹35 / pc</p><button class="add-btn" onclick="addToCart('Cauliflower', 35)">Add</button></div>
+    <div class="product-card" data-cat="veg"><img src="beans.jpg"><h3>Green Beans</h3><p class="price">₹40 / kg</p><button class="add-btn" onclick="addToCart('Green Beans', 40)">Add</button></div>
+    <div class="product-card" data-cat="veg"><img src="brinjal.jpg"><h3>Brinjal</h3><p class="price">₹30 / kg</p><button class="add-btn" onclick="addToCart('Brinjal', 30)">Add</button></div>
+    <div class="product-card" data-cat="veg"><img src="ladyfinger.jpg"><h3>Ladyfinger</h3><p class="price">₹45 / kg</p><button class="add-btn" onclick="addToCart('Ladyfinger', 45)">Add</button></div>
+    <div class="product-card" data-cat="veg"><img src="chilli.jpg"><h3>Green Chilli</h3><p class="price">₹20 / 100g</p><button class="add-btn" onclick="addToCart('Green Chilli', 20)">Add</button></div>
+
+    <div class="product-card" data-cat="sweet"><img src="gulab.jpg"><h3>Gulab Jamun</h3><p class="price">₹30 / pc</p><button class="add-btn" onclick="addToCart('Gulab Jamun', 30)">Add</button></div>
+    <div class="product-card" data-cat="sweet"><img src="rasgulla.jpg"><h3>Rasgulla</h3><p class="price">₹25 / pc</p><button class="add-btn" onclick="addToCart('Rasgulla', 25)">Add</button></div>
+    <div class="product-card" data-cat="sweet"><img src="barfi.jpg"><h3>Barfi</h3><p class="price">₹100 / 250g</p><button class="add-btn" onclick="addToCart('Barfi', 100)">Add</button></div>
+    <div class="product-card" data-cat="sweet"><img src="ladoo.jpg"><h3>Ladoo</h3><p class="price">₹80 / 250g</p><button class="add-btn" onclick="addToCart('Ladoo', 80)">Add</button></div>
+    <div class="product-card" data-cat="sweet"><img src="jalebi.jpg"><h3>Jalebi</h3><p class="price">₹40 / 250g</p><button class="add-btn" onclick="addToCart('Jalebi', 40)">Add</button></div>
+    <div class="product-card" data-cat="sweet"><img src="kajukatli.jpg"><h3>Kaju Katli</h3><p class="price">₹120 / 250g</p><button class="add-btn" onclick="addToCart('Kaju Katli', 120)">Add</button></div>
+    <div class="product-card" data-cat="sweet"><img src="halwa.jpg"><h3>Halwa</h3><p class="price">₹70 / 250g</p><button class="add-btn" onclick="addToCart('Halwa', 70)">Add</button></div>
+    <div class="product-card" data-cat="sweet"><img src="modak.jpg"><h3>Modak</h3><p class="price">₹85 / 250g</p><button class="add-btn" onclick="addToCart('Modak', 85)">Add</button></div>
+    <div class="product-card" data-cat="sweet"><img src="shrikhand.jpg"><h3>Shrikhand</h3><p class="price">₹80 / 250g</p><button class="add-btn" onclick="addToCart('Shrikhand', 80)">Add</button></div>
+    <div class="product-card" data-cat="sweet"><img src="sandesh.jpg"><h3>Sandesh</h3><p class="price">₹65 / 250g</p><button class="add-btn" onclick="addToCart('Sandesh', 65)">Add</button></div>
+
+    <div class="product-card" data-cat="dairy"><img src="bread.jpg"><h3>Bread</h3><p class="price">₹40 / pack</p><button class="add-btn" onclick="addToCart('Bread', 40)">Add</button></div>
+    <div class="product-card" data-cat="dairy"><img src="milk.jpg"><h3>Milk</h3><p class="price">₹55 / L</p><button class="add-btn" onclick="addToCart('Milk', 55)">Add</button></div>
+    <div class="product-card" data-cat="dairy"><img src="curd.jpg"><h3>Curd</h3><p class="price">₹35 / 500ml</p><button class="add-btn" onclick="addToCart('Curd', 35)">Add</button></div>
+    <div class="product-card" data-cat="dairy"><img src="paneer.jpg"><h3>Paneer</h3><p class="price">₹85 / 250g</p><button class="add-btn" onclick="addToCart('Paneer', 85)">Add</button></div>
+    <div class="product-card" data-cat="dairy"><img src="butter.jpg"><h3>Butter</h3><p class="price">₹50 / 100g</p><button class="add-btn" onclick="addToCart('Butter', 50)">Add</button></div>
+    <div class="product-card" data-cat="dairy"><img src="cheese.jpg"><h3>Cheese</h3><p class="price">₹90 / pack</p><button class="add-btn" onclick="addToCart('Cheese', 90)">Add</button></div>
+    <div class="product-card" data-cat="dairy"><img src="biscuits.jpg"><h3>Biscuits</h3><p class="price">₹20 / pack</p><button class="add-btn" onclick="addToCart('Biscuits', 20)">Add</button></div>
+    <div class="product-card" data-cat="dairy"><img src="cake.jpg"><h3>Eggless Cake</h3><p class="price">₹150 / pc</p><button class="add-btn" onclick="addToCart('Eggless Cake', 150)">Add</button></div>
+    <div class="product-card" data-cat="dairy"><img src="cookies.jpg"><h3>Cookies</h3><p class="price">₹50 / pack</p><button class="add-btn" onclick="addToCart('Cookies', 50)">Add</button></div>
+    <div class="product-card" data-cat="dairy"><img src="bun.jpg"><h3>Buns</h3><p class="price">₹25 / pack</p><button class="add-btn" onclick="addToCart('Buns', 25)">Add</button></div>
+
+    <div class="product-card" data-cat="pantry"><img src="rice.jpg"><h3>Basmati Rice</h3><p class="price">₹80 / kg</p><button class="add-btn" onclick="addToCart('Basmati Rice', 80)">Add</button></div>
+    <div class="product-card" data-cat="pantry"><img src="dal.jpg"><h3>Moong Dal</h3><p class="price">₹85 / kg</p><button class="add-btn" onclick="addToCart('Moong Dal', 85)">Add</button></div>
+    <div class="product-card" data-cat="pantry"><img src="wheat.jpg"><h3>Wheat Flour</h3><p class="price">₹40 / kg</p><button class="add-btn" onclick="addToCart('Wheat Flour', 40)">Add</button></div>
+    <div class="product-card" data-cat="pantry"><img src="sugar.jpg"><h3>Sugar</h3><p class="price">₹42 / kg</p><button class="add-btn" onclick="addToCart('Sugar', 42)">Add</button></div>
+    <div class="product-card" data-cat="pantry"><img src="salt.jpg"><h3>Salt</h3><p class="price">₹20 / kg</p><button class="add-btn" onclick="addToCart('Salt', 20)">Add</button></div>
+    <div class="product-card" data-cat="pantry"><img src="tea.jpg"><h3>Tea</h3><p class="price">₹70 / 250g</p><button class="add-btn" onclick="addToCart('Tea', 70)">Add</button></div>
+    <div class="product-card" data-cat="pantry"><img src="coffee.jpg"><h3>Coffee</h3><p class="price">₹120 / 100g</p><button class="add-btn" onclick="addToCart('Coffee', 120)">Add</button></div>
+    <div class="product-card" data-cat="pantry"><img src="oil.jpg"><h3>Sunflower Oil</h3><p class="price">₹130 / L</p><button class="add-btn" onclick="addToCart('Sunflower Oil', 130)">Add</button></div>
+    <div class="product-card" data-cat="pantry"><img src="spices.jpg"><h3>Mixed Spices</h3><p class="price">₹60 / 100g</p><button class="add-btn" onclick="addToCart('Mixed Spices', 60)">Add</button></div>
+    <div class="product-card" data-cat="pantry"><img src="pulses.jpg"><h3>Chana Dal</h3><p class="price">₹75 / kg</p><button class="add-btn" onclick="addToCart('Chana Dal', 75)">Add</button></div>
+
+  </div>
+
+  <div id="cartSidebar">
+    <h3 style="margin-top:0; color:var(--primary);">🛒 My Basket</h3>
+    <div id="cartItemsList"><p style="color:#888;">Empty</p></div>
+    <div class="total-area" id="totalDisplay">Total: ₹0</div>
+    
+    <div id="checkoutForm" style="display:none; margin-top:15px;">
+        <input type="text" id="custName" placeholder="Name">
+        <input type="tel" id="custPhone" placeholder="Mobile">
+        <textarea id="custAddr" placeholder="Address"></textarea>
+        <button onclick="processPayment()" style="width:100%; padding:12px; background:var(--primary); border:none; border-radius:5px; font-weight:bold; cursor:pointer;">Pay Now</button>
+    </div>
+    <button id="checkoutBtn" onclick="showCheckout()" style="width:100%; background:var(--primary); border:none; padding:12px; margin-top:15px; cursor:pointer; font-weight:bold; border-radius:5px;">Checkout</button>
+  </div>
+</div>
+
+<div id="paymentScreen" style="display:none; text-align:center; padding:50px;">
+  <h2 style="color:var(--primary);">Scan to Pay</h2>
+  <div id="qrBox" style="background:white; display:inline-block; padding:15px; border-radius:10px;"></div>
+  <p id="payText" style="font-size:1.5em; font-weight:bold;"></p>
+  <button onclick="location.reload()" style="padding:10px 20px; border-radius:20px; cursor:pointer;">Back</button>
+</div>
+
+<script>
+  let cart = [];
+
+  function addToCart(name, price) {
+    cart.push({ name, price });
+    updateCartUI();
+  }
+
+  function removeItem(index) {
+    cart.splice(index, 1);
+    updateCartUI();
+  }
+
+  function updateCartUI() {
+    const list = document.getElementById('cartItemsList');
+    const totalDisp = document.getElementById('totalDisplay');
+    list.innerHTML = "";
+    let total = 0;
+    cart.forEach((item, i) => {
+      total += item.price;
+      list.innerHTML += `<div class="cart-item"><span>${item.name}</span><span>₹${item.price} <button onclick="removeItem(${i})" style="color:red; border:none; background:none; cursor:pointer;">&times;</button></span></div>`;
+    });
+    totalDisp.innerText = `Total: ₹${total}`;
+  }
+
+  function filterItems() {
+    let term = document.getElementById('productSearch').value.toLowerCase();
+    document.querySelectorAll('.product-card').forEach(card => {
+      let title = card.querySelector('h3').innerText.toLowerCase();
+      card.style.display = title.includes(term) ? "block" : "none";
+    });
+  }
+
+  function filterCategory(cat, btn) {
+    document.querySelectorAll('.filter-buttons button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? "block" : "none";
+    });
+  }
+
+  function showCheckout() {
+    if(cart.length === 0) return alert("Basket is empty!");
+    document.getElementById('checkoutForm').style.display = 'block';
+    document.getElementById('checkoutBtn').style.display = 'none';
+  }
+
+  function processPayment() {
+    let n = document.getElementById('custName').value;
+    if(!n) return alert("Fill details!");
+    let total = cart.reduce((s, i) => s + i.price, 0);
+    document.querySelector('.main-container').style.display = 'none';
+    document.querySelector('.controls').style.display = 'none';
+    document.getElementById('paymentScreen').style.display = 'block';
+    let upi = `upi://pay?pa=sopangavali55@okhdfcbank&pn=FreshBasket&am=${total}&cu=INR`;
+    document.getElementById('qrBox').innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?data=${encodeURIComponent(upi)}&size=200x200">`;
+    document.getElementById('payText').innerText = `Total: ₹${total}`;
+  }
+</script>
+
+</body>
+</html>

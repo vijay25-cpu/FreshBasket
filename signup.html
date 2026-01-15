@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register - FreshBasket</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Reusing styles for consistency */
+    * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      background: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(15px);
+      padding: 2.5rem;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      width: 400px;
+      text-align: center;
+    }
+    h2 { color: #feca1a; margin-bottom: 1rem; }
+    p.subtitle { color: #888; margin-bottom: 1.5rem; font-size: 0.9rem; }
+    input {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      color: #fff;
+      outline: none;
+    }
+    input:focus { border-color: #feca1a; }
+    button {
+      width: 100%;
+      padding: 1rem;
+      margin-top: 1.2rem;
+      background: #feca1a;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .switch-text { margin-top: 1.5rem; font-size: 0.9rem; color: #aaa; }
+    .switch-text a { color: #feca1a; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="glass-card">
+    <h2>Join FreshBasket</h2>
+    <p class="subtitle">Fresh groceries delivered to your door.</p>
+    <form id="registerForm">
+      <input type="text" placeholder="Full Name" required />
+      <input type="email" placeholder="Email Address" required />
+      <input type="tel" placeholder="Phone Number" required />
+      <input type="password" placeholder="Create Password" required />
+      <input type="password" placeholder="Confirm Password" required />
+      <button type="submit">Sign Up</button>
+    </form>
+    <p class="switch-text">Already have an account? <a href="index.html">Login</a></p>
+  </div>
+</body>
+<script>
+  document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    alert("Account Created Successfully!");
+    window.location.href = "home.html"; 
+  });
+</script>
+</html>
